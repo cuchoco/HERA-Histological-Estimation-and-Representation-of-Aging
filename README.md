@@ -81,35 +81,9 @@ Expected out-of-fold results (25,702 slides):
 
 ## 4. Trained weights
 
-The trained weights are not publicly available. The clocks were trained on controlled-access GTEx
-donor ages, so we treat the weights as Data Derivatives under the dbGaP Data Use Certification and
-share them only with approved dbGaP users of GTEx (phs000424). Without that access, you cannot
-obtain the weights or the donor ages needed to retrain the clocks. With access, you can either
-retrain them (sections 1-3) or request ours.
-
 To request the weights, email the corresponding authors (Hoyeon Jeong, sodi@g.skku.edu; Yoon-La
 Choi, ylachoi@skku.edu) with your name, institution, dbGaP project number and intended use. Sharing
 must comply with the dbGaP approvals of both parties and may need additional NIH approval.
-
-By receiving the weights, you agree to:
-
-* use them for non-commercial academic research only. They were trained on UNI2-h outputs, so the
-  [UNI2-h terms of use](https://huggingface.co/MahmoodLab/UNI2-h) apply to them as derivatives;
-* not redistribute them, and handle them as Data Derivatives under your own dbGaP Data Use
-  Certification, including destroying them at project close-out.
-
-UNI2-h itself is not included, so you need your own access to it for feature extraction.
-
-The package `hera_checkpoints.tar.gz` (about 6 GB) contains all 125 clocks (5 pan-organ and
-24 x 5 per-organ) and the fusion weights. Extract it in the repository root:
-
-```bash
-tar -xzf hera_checkpoints.tar.gz
-# -> checkpoints/<clock>/fold<k>/best_model.pt  and  results/fusion_weights.csv
-```
-
-The layout is the same as the output of section 3, so `predict.py` works with either. Running
-`fuse.py` afterwards overwrites `results/fusion_weights.csv`.
 
 ## 5. Applying the clock to new slides
 
